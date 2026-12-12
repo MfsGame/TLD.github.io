@@ -2,1049 +2,1097 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <title data-i18n="title">TLDWorkshop 下载</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  -webkit-text-size-adjust: none;
-  -webkit-tap-highlight-color: transparent;
-}
-a, a:link, a:visited, a:hover, a:active, a:focus {
-  color: inherit !important;
-  text-decoration: none !important;
-  border: none !important;
-  outline: none !important;
-  background: none !important;
-}
-:root {
-  --c: #36B3B3;
-  --c-light: rgba(54, 179, 179, 0.08);
-  --c-alpha: rgba(54, 179, 179, 0.12);
-  --bg: #ffffff;
-  --card: #f7f9fa;
-  --text: #212529;
-  --subtext: #5D646B;
-  --border: #E1E6EB;
-  --radius: 18px;
-  --transition: 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-  --btn-hover: rgba(54, 179, 179, 0.12);
-  --btn-active: #36B3B3;
-  --btn-active-text: #fff;
-}
-[data-theme="dark"] {
-  --bg: #141618;
-  --card: #1D2024;
-  --text: #F0F3F5;
-  --subtext: #9BA3AB;
-  --border: #2E343A;
-  --c-light: rgba(54, 179, 179, 0.06);
-  --c-alpha: rgba(54, 179, 179, 0.08);
-  --btn-hover: rgba(54, 179, 179, 0.1);
-  --btn-active: #36B3B3;
-  --btn-active-text: #fff;
-}
-html {
-  height: 100%;
-  scroll-behavior: smooth;
-}
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: system-ui, -apple-system, "Microsoft YaHei", sans-serif;
-  transition: background 0.3s, color 0.3s;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-}
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes pulseSoft {
-  0%,100% { transform: scale(1); }
-  50% { transform: scale(1.03); }
-}
-@keyframes btnPress {
-  0% { transform: scale(1); }
-  50% { transform: scale(0.96); }
-  100% { transform: scale(1); }
-}
-.main-wrapper {
-  width: 100%;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 80px 20px;
-  gap: 12px;
-}
-.cube-wrapper {
-  width: 100%;
-  max-width: 720px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
-  animation: fadeInUp 0.5s backwards;
-}
-.card:hover {
-  transform: translateY(-4px);
-  border-color: var(--c);
-  box-shadow: 0 6px 20px rgba(54,179,179,0.08);
-}
-.block-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 18px 22px;
-  color: inherit;
-  transition: background-color var(--transition);
-}
-.block-content:hover {
-  background: var(--c-light);
-}
-.block-title {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--text);
-}
-.block-title.muted {
-  color: var(--subtext);
-  font-weight: 400;
-}
-.block-title-wrapper {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.block-actions-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.icon {
-  width: 22px;
-  height: 22px;
-  display: grid;
-  place-items: center;
-  transition: transform var(--transition);
-}
-.icon:hover {
-  transform: scale(1.12);
-}
-.os-icon {
-  width: 18px;
-  height: 18px;
-}
-.os-tag {
-  padding: 3px 9px;
-  border-radius: 9px;
-  font-size: 12px;
-  background: var(--c);
-  color: #fff;
-  font-weight: 500;
-}
-.bar {
-  position: fixed;
-  z-index: 999;
-  display: flex;
-  gap: 8px;
-}
-.lang-bar {
-  top: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-.header-icons {
-  top: 16px;
-  right: 16px;
-}
-.footer-bar {
-  bottom: 16px;
-  left: 16px;
-}
-.visit-counter {
-  position: fixed;
-  bottom: 16px;
-  right: 16px;
-  font-size: 12px;
-  color: var(--subtext);
-}
-.btn {
-  background: var(--card);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 9px 15px;
-  font-size: 14px;
-  font-weight: 500;
-  transition: all var(--transition);
-  cursor: pointer;
-}
-.btn:hover {
-  background: var(--btn-hover);
-  border-color: var(--c);
-  transform: translateY(-1px);
-}
-.btn:active {
-  animation: btnPress 0.25s ease;
-}
-.btn.active {
-  background: var(--btn-active);
-  color: var(--btn-active-text);
-  border-color: var(--c);
-}
-.dynamic-text {
-  text-align: center;
-  padding: 12px 0;
-  font-size: 14px;
-  color: var(--subtext);
-  transition: opacity 0.4s;
-}
-#toTop {
-  position: fixed;
-  bottom: 65px;
-  right: 20px;
-  width: 42px;
-  height: 42px;
-  background: var(--card);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 16px;
-  opacity: 0;
-  transition: all var(--transition);
-}
-#toTop.show {
-  opacity: 1;
-}
-#toTop:hover {
-  background: var(--c-light);
-  border-color: var(--c);
-  transform: scale(1.08);
-}
-.modal-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.4);
-  z-index: 99999;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.3s;
-  padding: 20px;
-}
-.modal-overlay.show {
-  opacity: 1;
-}
-.modal-box {
-  background: var(--card);
-  color: var(--text);
-  width: 100%;
-  max-width: 680px;
-  padding: 26px;
-  border-radius: var(--radius);
-  max-height: 80vh;
-  overflow-y: auto;
-  transform: translateY(20px);
-  transition: transform 0.3s;
-}
-.modal-overlay.show .modal-box {
-  transform: translateY(0);
-}
-.modal-close {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  font-size: 20px;
-  cursor: pointer;
-  color: var(--subtext);
-}
-.modal-title {
-  font-size: 17px;
-  margin-bottom: 16px;
-  text-align: center;
-}
-.agreement-text {
-  font-size: 14px;
-  line-height: 1.6;
-  white-space: pre-line;
-}
-.toast {
-  position: fixed;
-  bottom: 75px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 9px 18px;
-  background: var(--c);
-  color: #fff;
-  border-radius: 14px;
-  font-size: 14px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s;
-}
-.toast.show {
-  opacity: 1;
-}
-.block-year{width:60px}
-.block-client{width:100px}
-.block-studio{display:flex;align-items:center;gap:8px}
-.block-type{flex:1}
-@media(max-width:768px){.block-studio{display:none}}
-@media(max-width:480px){.block-type{display:none;}.os-tag{display:none}}
-  
-/* ===== Material 3 风格重构（仅视觉层，不修改功能） ===== */
-:root {
-  --c: #8ab4f8;
-  --c-light: rgba(138,180,248,.14);
-  --c-alpha: rgba(138,180,248,.20);
-  --bg: #fdfbff;
-  --card: #f3edf7;
-  --text: #1d1b20;
-  --subtext: #625b71;
-  --border: transparent;
-  --radius: 28px;
-  --transition: .28s cubic-bezier(.2,0,0,1);
-  --btn-hover: rgba(103,80,164,.12);
-  --btn-active: #6750a4;
-}
-[data-theme="dark"] {
-  --bg: #141218;
-  --card: #211f26;
-  --text: #e6e1e5;
-  --subtext: #cac4d0;
-  --c: #d0bcff;
-  --c-light: rgba(208,188,255,.12);
-  --border: transparent;
-  --btn-hover: rgba(208,188,255,.12);
-  --btn-active: #d0bcff;
-  --btn-active-text:#381e72;
-}
-body {
-  font-family: "Google Sans","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
-  letter-spacing:.01em;
-}
-.main-wrapper {
-  padding: 96px 20px;
-}
-.card {
-  border:0;
-  border-radius:28px;
-  background:var(--card);
-  box-shadow:0 1px 3px rgba(0,0,0,.08);
-}
-.card:hover {
-  transform:translateY(-3px);
-  border-color:transparent;
-  box-shadow:0 8px 24px rgba(0,0,0,.12);
-}
-.block-content {
-  padding:20px 24px;
-}
-.block-title {
-  font-size:15px;
-  font-weight:600;
-}
-.btn,#toTop {
-  border:0;
-  background:var(--card);
-  border-radius:100px;
-  min-height:42px;
-  padding:10px 18px;
-  box-shadow:0 1px 2px rgba(0,0,0,.08);
-}
-.btn:hover,#toTop:hover {
-  background:var(--c-light);
-  border:0;
-  transform:translateY(-1px);
-}
-.btn.active {
-  background:var(--btn-active);
-  color:var(--btn-active-text);
-}
-.os-tag {
-  background:var(--btn-active);
-  color:var(--btn-active-text);
-  border-radius:100px;
-  padding:4px 12px;
-}
-.modal-box {
-  border-radius:32px;
-  box-shadow:0 24px 80px rgba(0,0,0,.25);
-}
-.toast {
-  border-radius:100px;
-}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#006a6a">
+<meta name="description" content="TLDWorkshop 社区工具下载与 The Long Drive PC 模组数据库">
+<title>TLDWorkshop · Community Downloads & PC Mod Workshop</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{color-scheme:light;--primary:#006a6a;--primary2:#4fd8d8;--bg:#fdfbff;--surface:#f5f3f7;--high:#ece9ef;--text:#1a1b1f;--sub:#62656d;--line:#d7d8df;--shadow:0 3px 16px #18202012;--radius:26px}
+:root[data-theme=dark]{color-scheme:dark;--primary:#4fd8d8;--primary2:#005050;--bg:#111318;--surface:#1b1b21;--high:#24242b;--text:#e4e1e9;--sub:#b9bac4;--line:#41434c;--shadow:0 5px 22px #0005}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{min-height:100vh;background:var(--bg);color:var(--text);font:15px/1.65 Roboto,"Microsoft YaHei",system-ui,sans-serif;overflow-x:hidden;transition:background .2s,color .2s}
+button,input,select{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+.glass{background:color-mix(in srgb,var(--surface) 94%,transparent);border:1px solid color-mix(in srgb,var(--line) 65%,transparent);box-shadow:var(--shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.topbar{position:fixed;z-index:50;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;padding:5px;border-radius:100px;max-width:calc(100% - 24px)}
+.topbar .brand{font-size:12px;font-weight:850;letter-spacing:.08em;padding:0 12px;color:var(--primary);white-space:nowrap}
+.iconbtn{border:0;background:transparent;color:var(--text);border-radius:50px;min-width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
+.iconbtn:hover{background:color-mix(in srgb,var(--primary) 12%,transparent)}
+main{width:min(1180px,100% - 36px);margin:auto;padding:94px 0 110px}
+.hero{position:relative;overflow:hidden;border-radius:32px;padding:clamp(28px,6vw,62px);min-height:310px;background:linear-gradient(130deg,var(--surface),var(--high));isolation:isolate}
+.hero:after{content:"TLD";position:absolute;z-index:-1;right:-10px;bottom:-80px;font-size:clamp(180px,32vw,360px);font-weight:950;letter-spacing:-.1em;line-height:1;color:var(--primary);opacity:.055}
+.kicker{color:var(--primary);font-size:11px;font-weight:850;letter-spacing:.22em;text-transform:uppercase;margin-bottom:17px}
+h1{font-size:clamp(44px,8vw,84px);line-height:.94;letter-spacing:-.065em;font-weight:900;margin-bottom:20px}
+h1 span{color:var(--primary)}
+.lead{max-width:690px;color:var(--sub);line-height:1.9}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.action{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 20px;border-radius:99px;background:var(--primary);color:#fff;font-weight:750;border:1px solid transparent}
+.action.secondary{background:transparent;color:var(--text);border-color:var(--line)}
+.panel{margin-top:16px;padding:22px;border-radius:var(--radius)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.section-title{font-size:19px;font-weight:800;display:flex;align-items:center;gap:10px}
+.section-title i{color:var(--primary)}
+.muted{color:var(--sub)}
+.small{font-size:12px}
+.toolbar{display:grid;grid-template-columns:minmax(180px,1fr) minmax(140px,220px) minmax(140px,190px);gap:10px}
+.field{width:100%;height:46px;border-radius:15px;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:0 14px;outline:none;min-width:0}
+.field:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 16%,transparent)}
+.source-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:13px}
+.source-tools .btn{border:1px solid var(--line)}
+.source-tools label{cursor:pointer}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stat{border-radius:99px;padding:6px 12px;background:var(--high);font-size:12px;color:var(--sub)}
+.stat b{color:var(--primary)}
+.category-row{display:flex;gap:8px;overflow:auto;padding:3px 1px 8px;scrollbar-width:thin}
+.chip{white-space:nowrap;border:1px solid var(--line);background:transparent;color:var(--text);padding:8px 14px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.mod-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mod-card{border-radius:22px;overflow:hidden;background:var(--surface);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);box-shadow:var(--shadow);min-width:0;display:flex;flex-direction:column;transition:border-color .18s,box-shadow .18s}
+.mod-card:hover{border-color:color-mix(in srgb,var(--primary) 55%,var(--line));box-shadow:0 8px 24px #00000012}
+.thumb{height:170px;background:var(--high);position:relative;overflow:hidden;display:grid;place-items:center;color:var(--sub)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .placeholder{font-size:35px;color:var(--primary);opacity:.65}
+.thumb .tag{position:absolute;left:12px;top:12px;background:#111b;color:#fff;border-radius:99px;padding:5px 10px;font-size:11px;backdrop-filter:blur(8px)}
+.mod-body{padding:16px;display:flex;flex-direction:column;flex:1;min-width:0}
+.mod-name{font-size:17px;line-height:1.35;font-weight:800;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:7px 12px;color:var(--sub);font-size:12px;margin:9px 0}
+.description{color:var(--sub);font-size:13px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;min-height:65px}
+.mod-actions{display:flex;gap:8px;margin-top:14px}
+.btn{border:0;min-height:42px;border-radius:13px;padding:0 13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:750;cursor:pointer;touch-action:manipulation}
+.btn.primary{background:var(--primary);color:#fff;flex:1}
+.btn.ghost{background:var(--high);color:var(--text)}
+.btn:focus-visible,.action:focus-visible,.chip:focus-visible{outline:3px solid var(--primary2);outline-offset:3px}
+.empty,.loading,.error{padding:38px 16px;text-align:center;color:var(--sub)}
+.empty i,.loading i{font-size:28px;color:var(--primary);margin-bottom:12px}
+.pager{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px}
+.pager button{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:9px 15px;border-radius:99px}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.info{padding:16px;border-radius:17px;background:var(--high)}
+.info i{color:var(--primary);font-size:18px;margin-bottom:8px}
+.info b{display:block;margin-bottom:3px}
+footer{text-align:center;color:var(--sub);font-size:12px;padding:24px 10px 0;line-height:1.9}
+#toTop{position:fixed;right:20px;bottom:24px;width:46px;height:46px;border:0;border-radius:50%;background:var(--primary);color:white;opacity:0;pointer-events:none;z-index:30;transition:opacity .2s}
+#toTop.show{opacity:1;pointer-events:auto}
+.overlay{position:fixed;inset:0;z-index:100;background:#0008;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(7px)}
+.overlay.show{display:flex}
+.dialog{width:min(760px,100%);max-height:min(88vh,900px);overflow:auto;border-radius:26px;padding:22px;background:var(--surface);color:var(--text);box-shadow:0 20px 70px #0005}
+.dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.dialog-title{font-size:21px;font-weight:850;line-height:1.35}
+.close{border:0;background:var(--high);color:var(--text);width:38px;height:38px;border-radius:50%;font-size:22px;cursor:pointer;flex:none}
+.preview-image{width:100%;max-height:360px;object-fit:contain;border-radius:15px;background:var(--high);margin-bottom:15px}
+.detail-text{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--sub);line-height:1.85;font-size:14px}
+.detail-row{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.detail-row strong{min-width:92px;color:var(--sub);font-weight:600}
+.detail-row span{overflow-wrap:anywhere}
+.toast{position:fixed;z-index:150;bottom:85px;left:50%;transform:translateX(-50%);padding:10px 17px;border-radius:99px;background:var(--text);color:var(--bg);opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 30px);text-align:center}
+.toast.show{opacity:1}
 
-/* Android 16 / Material 3 Expressive Motion Layer */
-:root{
-  --motion-standard: cubic-bezier(.2,.0,0,1);
-  --motion-emphasized: cubic-bezier(.05,.7,.1,1);
-}
+.download-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.download-card{min-width:0;padding:17px;border-radius:20px;background:var(--high);border:1px solid var(--line);display:flex;flex-direction:column;gap:13px}
+.download-icon{width:44px;height:44px;border-radius:14px;background:color-mix(in srgb,var(--primary) 13%,transparent);color:var(--primary);display:grid;place-items:center;font-size:20px}
+.download-info{flex:1;min-width:0}
+.download-info h3{font-size:16px;line-height:1.4;margin:5px 0;overflow-wrap:anywhere}
+.download-info p{font-size:12px;color:var(--sub)}
+.download-tag{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--primary)}
+.download-link{width:100%;min-height:43px}
+.download-card .btn{width:100%}
+.download-card.unavailable{opacity:.72}
+.legal-links{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}
+.legal-links button{border:0;background:transparent;color:var(--primary);font:inherit;font-size:12px;cursor:pointer;padding:5px}
+.legal-links button:hover{text-decoration:underline}
+.legal-dialog{width:min(780px,100%);padding:clamp(18px,4vw,28px)}
+.legal-content{color:var(--text);font-size:14px;line-height:1.85;overflow-wrap:anywhere}
+.legal-content h3{font-size:15px;margin:18px 0 5px;color:var(--primary)}
+.legal-content p{color:var(--sub);margin:0 0 8px;white-space:pre-line}
+.legal-bottom{display:flex;justify-content:flex-end;margin-top:20px;padding-top:15px;border-top:1px solid var(--line)}
+.legal-bottom .btn{min-width:120px}
+@media(max-width:900px){.download-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.download-card{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:8px 12px}.download-card .btn{grid-column:1/-1}.legal-dialog{max-height:90vh}}
 
-body{
-  animation: androidPageEnter .55s var(--motion-emphasized) both;
+@media(max-width:900px){.mod-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+main{width:calc(100% - 24px);padding:82px 0 100px}
+.topbar{top:9px}
+.topbar .brand{display:none}
+.hero{min-height:330px;padding:29px 23px;border-radius:25px}
+.panel{padding:17px;border-radius:22px}
+.toolbar{grid-template-columns:1fr 1fr}
+.toolbar .search-wrap{grid-column:1/-1}
+.mod-grid{grid-template-columns:1fr;gap:12px}
+.thumb{height:190px}
+.mod-body{padding:15px}
+.description{-webkit-line-clamp:4;min-height:0}
+.info-grid{grid-template-columns:1fr}
+.section-head{align-items:flex-start}
+.section-title{font-size:17px}
+.dialog{padding:18px;border-radius:22px}
+.overlay{padding:10px}
 }
-
-@keyframes androidPageEnter{
-  from{opacity:0; transform:translateY(18px) scale(.985); filter:blur(8px)}
-  to{opacity:1; transform:none; filter:blur(0)}
+@media(hover:none),(pointer:coarse){
+.btn,.chip,.action,#toTop,.iconbtn{transform:none!important;scale:none!important;transition:background-color .15s,color .15s,border-color .15s,opacity .2s!important}
+.btn:active,.chip:active,.action:active{filter:brightness(.96)}
+.mod-card:hover{box-shadow:var(--shadow)}
 }
-
-.card{
-  transform-origin:center;
-  transition:
-    transform .45s var(--motion-emphasized),
-    box-shadow .45s var(--motion-emphasized),
-    border-color .35s ease,
-    background .35s ease;
-}
-
-.card:hover{
-  transform:translateY(-6px) scale(1.012);
-}
-
-.card:active{
-  transform:scale(.97);
-  transition:.12s cubic-bezier(.3,0,.8,.15);
-}
-
-.btn,.block-content,#toTop{
-  position:relative;
-  overflow:hidden;
-}
-
-.btn::after,.block-content::after,#toTop::after{
-  content:"";
-  position:absolute;
-  width:20px;
-  height:20px;
-  border-radius:50%;
-  background:currentColor;
-  opacity:0;
-  transform:scale(0);
-  pointer-events:none;
-}
-
-.btn:active::after,.block-content:active::after,#toTop:active::after{
-  animation:m3Ripple .55s var(--motion-standard);
-}
-
-@keyframes m3Ripple{
-  0%{opacity:.18;transform:scale(0)}
-  100%{opacity:0;transform:scale(16)}
-}
-
-.modal-overlay{
-  backdrop-filter:blur(18px) saturate(130%);
-}
-
-.modal-box{
-  animation:m3Dialog .4s var(--motion-emphasized) both;
-  box-shadow:0 24px 80px rgba(0,0,0,.22);
-}
-
-@keyframes m3Dialog{
-  from{opacity:0;transform:translateY(40px) scale(.92)}
-  to{opacity:1;transform:none}
-}
-
-.os-tag,.active{
-  transition:.35s var(--motion-emphasized);
-}
-
-.dynamic-text{
-  animation:m3TextFade .5s ease;
-}
-
-@keyframes m3TextFade{
-  from{opacity:0;transform:translateY(8px)}
-  to{opacity:1;transform:none}
-}
-
 @media(prefers-reduced-motion:reduce){
- *{animation:none!important;transition:none!important}
+*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
-
-
-/* ===== Material 3 Settings Panel Extension ===== */
-.settings-panel{
-  position:fixed;
-  inset:0;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  z-index:100000;
-  background:rgba(0,0,0,.35);
-  backdrop-filter:blur(16px);
-}
-.settings-panel.show{display:flex}
-.settings-card{
-  width:min(92vw,520px);
-  background:var(--card);
-  color:var(--text);
-  border-radius:32px;
-  padding:24px;
-  box-shadow:0 24px 80px rgba(0,0,0,.25);
-  animation:m3Dialog .35s var(--motion-emphasized) both;
-}
-.settings-title{font-size:22px;font-weight:700;margin-bottom:20px}
-.setting-row{
- display:flex;justify-content:space-between;align-items:center;
- padding:14px 0;border-bottom:1px solid rgba(128,128,128,.12);
-}
-.setting-row input[type="color"]{width:48px;height:32px;border:0;background:none}
-.setting-row input[type="text"]{
- background:var(--bg);color:var(--text);border:0;border-radius:16px;
- padding:10px 14px;outline:none;
-}
-.m3-switch{
- width:52px;height:32px;border-radius:50px;background:#79747e;
- position:relative;cursor:pointer;
-}
-.m3-switch::after{
- content:"";position:absolute;width:24px;height:24px;background:white;
- border-radius:50%;top:4px;left:4px;transition:.25s;
-}
-.m3-switch.active{background:var(--btn-active)}
-.m3-switch.active::after{transform:translateX(20px)}
-
 </style>
 </head>
 <body>
-<div class="bar lang-bar">
-  <button class="btn lang-btn active" data-lang="zh">中</button>
-  <button class="btn lang-btn" data-lang="en">EN</button>
-  <button class="btn lang-btn" data-lang="ru">RU</button>
-</div>
-<div class="bar header-icons">
-  <button class="btn header-icon-btn" id="themeToggle">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="5"></circle>
-      <line x1="12" y1="1" x2="12" y2="3"></line>
-      <line x1="12" y1="21" x2="12" y2="23"></line>
-    </svg>
-  </button>
-  <a href="https://github.com/" target="_blank" class="btn header-icon-btn">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-    </svg>
-  </a>
-</div>
-<main class="main-wrapper">
-  <div class="cube-wrapper">
-    <div class="card" style="animation: pulseSoft 3s infinite ease-in-out;">
-      <div class="block-content">
-        <div class="block-title-wrapper">
-          <h4 class="block-title" data-i18n="site_title">TLDWorkshop 官方社区下载站</h4>
-        </div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="block-content">
-        <div class="block-title-wrapper">
-          <div class="block-year"><h4 class="block-title" data-i18n="release_version">版本</h4></div>
-          <div class="block-client"></div>
-          <div class="block-studio"><h4 class="block-title muted" data-i18n="os">系统</h4></div>
-          <div class="block-type"><h4 class="block-title muted" data-i18n="version">版本</h4></div>
-        </div>
-      </div>
-    </div>
-    <div class="card">
-      <a href="https://gitlab.com/XLDev/TLDMod/-/raw/main/长途车间汉化版__1_.exe" class="block-content">
-        <div class="block-title-wrapper">
-          <div class="block-year"><h4 class="block-title">04-16</h4></div>
-          <div class="block-client"><h4 class="block-title" data-i18n="download">下载</h4></div>
-          <div class="block-studio">
-            <h4 class="block-title" data-i18n="windows">Windows</h4>
-            <span class="os-tag">Win</span>
-          </div>
-          <div class="block-type"><h4 class="block-title">8.6.3 C#</h4></div>
-        </div>
-        <div class="block-actions-wrapper">
-          <div class="icon copy-btn" data-url="https://gitlab.com/XLDev/TLDMod/-/raw/main/长途车间汉化版__1_.exe">
-          </div>
-        </div>
-      </a>
-    </div>
-    <div class="card">
-      <div class="block-content">
-        <div class="block-title-wrapper">
-          <div class="block-year"><h4 class="block-title">06-23</h4></div>
-          <div class="block-client"><h4 class="block-title" data-i18n="download">下载</h4></div>
-          <div class="block-studio">
-            <div class="os-icon">
-            </div>
-            <h4 class="block-title" data-i18n="linux_no">Linux (暂无)</h4>
-            <span class="os-tag">Linux</span>
-          </div>
-          <div class="block-type"><h4 class="block-title">Linux</h4></div>
-        </div>
-      </div>
-    </div>
-    <div class="card">
-      <a href="https://gitlab.com/XLDev/TLDMod/-/raw/main/长途旅行模组加载器V1.2.exe" class="block-content">
-        <div class="block-title-wrapper">
-          <div class="block-year"><h4 class="block-title">04-20</h4></div>
-          <div class="block-client"><h4 class="block-title" data-i18n="download">下载</h4></div>
-          <div class="block-studio">
-            <div class="os-icon">
-            </div>
-            <h4 class="block-title" data-i18n="windows">Windows</h4>
-            <span class="os-tag">Win</span>
-          </div>
-          <div class="block-type"><h4 class="block-title" data-i18n="mod_loader">模组加载器 V1.6</h4></div>
-        </div>
-        <div class="block-actions-wrapper">
-          <div class="icon copy-btn" data-url="https://gitlab.com/XLDev/TLDMod/-/raw/main/长途旅行模组加载器V1.2.exe">
-          </div>
-        </div>
-      </a>
-    </div>
-    <div class="card">
-      <div class="block-content" style="justify-content:center;gap:36px;">
-        <a href="https://qun.qq.com/universal-share/share?ac=1&authKey=xpre2wFg9f6629GkmS33x%2BYmo8D78dCw3LmNC2CFo6gJnJ%2BT4CpQCDtFzEu6wHiZ&busi_data=eyJncm91cENvZGUiOiIyOTM2NTE5NjciLCJ0b2tlbiI6IlBRVDUvZVBvOUhnaGo0c2s5TVBsNnhEb1lXQSt1ME9reUMrNTdMWnNQOCtrMXV5UzBvTXppanJCMlRDQS9LbVgiLCJ1aW4iOiIzODA3NjE3NzAzIn0%3D&data=sVGNsypgWij1rDYR4bxS3ztaIolMvG38IUyYyRDrvhP7R90xe64INwT1hdR85dmGkSFia0DrTn6pbTE_lp6OHA&svctype=4&tempid=h5_group_info" target="_blank">
-          <h4 class="block-title" data-i18n="qq_group">QQ交流群</h4>
-        </a>
-        <a href="https://b23.tv/1kJii6d" target="_blank">
-          <h4 class="block-title" data-i18n="bilibili">B站主页</h4>
-        </a>
-      </div>
-    </div>
-    <div class="card">
-      <div class="dynamic-text" id="textBox"></div>
-    </div>
-  </div>
-</main>
-<div class="visit-counter" id="visit">访问：--</div>
-<button id="toTop">↑</button>
-<div class="toast" id="toast"></div>
-<div class="bar footer-bar">
-  <button class="btn footer-btn" data-i18n="agreement">免责</button>
-  <button class="btn footer-btn" data-i18n="user">协议</button>
-  <button class="btn footer-btn" data-i18n="privacy">隐私</button>
-</div>
-<div class="modal-overlay" id="agreementModal">
-  <div class="modal-box">
-    <div class="modal-close">×</div>
-    <div class="modal-title" data-i18n="agreement">免责条款</div>
-    <div class="agreement-text" id="agreementContent"></div>
-  </div>
-</div>
-<div class="modal-overlay" id="userModal">
-  <div class="modal-box">
-    <div class="modal-close">×</div>
-    <div class="modal-title" data-i18n="user">用户协议</div>
-    <div class="agreement-text" id="userContent"></div>
-  </div>
-</div>
-<div class="modal-overlay" id="privacyModal">
-  <div class="modal-box">
-    <div class="modal-close">×</div>
-    <div class="modal-title" data-i18n="privacy">隐私条款</div>
-    <div class="agreement-text" id="privacyContent"></div>
-  </div>
-</div>
-<script>
-const i18n = {
-  zh: {
-    title: "TLDWorkshop 下载",
-    site_title: "TLDWorkshop 官方社区下载站",
-    release_version: "版本",
-    os: "系统",
-    version: "版本",
-    download: "下载",
-    windows: "Windows",
-    linux_no: "Linux (暂无)",
-    mod_loader: "模组加载器 V1.6",
-    qq_group: "QQ交流群",
-    bilibili: "B站主页",
-    visit: "访问量",
-    agreement: "免责",
-    user: "协议",
-    privacy: "隐私",
-    agreement_content: `一、网站性质
-本网站为非官方第三方社区平台，仅提供免费游戏工具、汉化补丁、模组加载器分享，无任何商业行为。
-二、版权说明
-游戏本体、商标、美术、代码等版权均归官方所有。本站内容仅为学习交流使用，无侵权行为。本网站 UI，图标，来源于个人制作，未经允许 禁止使用/二改，违者必究
-三、使用风险
-用户自愿下载使用，因使用软件造成的任何问题由用户自行承担，本站不承担任何责任。
-四、服务说明
-本站免费、无捆绑、无广告、无收费。如官方要求下架内容，将立即配合处理。
-五、最终解释权
-本站拥有对本条款的最终解释权，有权随时更新内容。`,
-    userContent: `用户协议
-一、使用资格
-用户必须年满18周岁或在监护人陪同下使用本网站服务。使用即代表同意本协议全部条款。
-二、使用规范
-用户不得利用本站内容进行违法、侵权、商业盈利、恶意传播等行为。
-禁止逆向工程、破解、篡改本站提供的文件，禁止用于非法用途。
-三、用户义务
-用户应遵守当地法律法规，尊重原创版权，支持正版游戏。
-不得恶意攻击网站、传播虚假信息、骚扰开发者与其他用户。
-四、服务条款
-本站提供免费下载服务，不保证文件永久可用，可随时调整内容。
-不对下载速度、文件兼容性、使用效果做出任何明示或暗示担保。
-五、免责范围
-因使用本站服务导致的设备故障、系统损坏、账号异常、数据丢失等，本站均不负责。
-因网络问题、第三方软件、系统环境等造成的一切问题，均与本站无关。
-六、协议修改
-本站可随时修改协议内容，修改后将立即生效，继续使用视为接受新条款。
-七、适用法律
-本协议适用当地法律法规，如有争议，以运营者所在地相关规定为准。`,
-    privacyContent: `隐私条款
-一、信息收集
-本网站不会主动收集用户姓名、电话、地址、账号密码等个人隐私信息。
-仅在必要时通过浏览器本地存储保存主题、语言偏好，不上传至服务器。
-二、日志信息
-网站可能记录访问时间、IP地址、浏览器信息等，仅用于安全与稳定性分析，不会泄露给第三方。
-三、Cookie使用
-本站使用少量本地存储数据用于保存用户设置，不用于追踪、广告或其他商业目的。
-四、第三方链接
-本站包含QQ群、B站、GitHub等第三方链接，第三方平台有自己的隐私政策，本站不负责其行为。
-五、信息安全
-本站采取合理安全措施保护用户数据，防止泄露、篡改、丢失，但不保证绝对安全。
-六、儿童隐私
-本服务不面向13周岁以下儿童，若发现收集儿童信息将立即删除。
-七、隐私政策更新
-本条款可随时更新，重大变更将在网站公示，继续使用视为接受更新。
-八、联系我们
-如对隐私政策有疑问，可通过QQ群联系管理员。`,
-    texts: ["免费工具 永久无广告","安全无毒 放心使用","持续更新 稳定兼容","模组让游戏更丰富","热爱可抵岁月漫长","社区因你而温暖","用心创作 用爱发电"]
-  },
-  en: {
-    title: "TLDWorkshop",
-    site_title: "TLDWorkshop",
-    release_version: "Ver",
-    os: "OS",
-    version: "Ver",
-    download: "Download",
-    windows: "Windows",
-    linux_no: "Linux",
-    mod_loader: "Loader",
-    qq_group: "QQ",
-    bilibili: "Bilibili",
-    visit: "Visits",
-    agreement: "Legal",
-    user: "Terms",
-    privacy: "Privacy",
-    agreement_content: `1. Website Nature
-This is an unofficial third-party community platform, providing free game tools, patches, and mod loaders for non-commercial use only.
-2. Copyright
-All game assets, trademarks, and code belong to the official developers. Content here is for learning and communication only.
-3. Usage Risk
-Users download and use files voluntarily. The site is not responsible for any issues caused by usage.
-4. Service
-Free, no ads, no bundles, no payment. Content will be removed immediately if requested by the official team.
-5. Final Rights
-We reserve the right to update these terms at any time.`,
-    userContent: `User Agreement
-1. Eligibility
-Users must be at least 18 years old or use under supervision. Use constitutes acceptance of all terms.
-2. Rules
-Do not use content for illegal, commercial, or harmful purposes.
-Do not reverse engineer, crack, or modify provided files.
-3. Obligations
-Follow local laws, respect copyright, and support official games.
-Do not attack the site or harass developers and users.
-4. Service Policy
-Free downloads are provided but not guaranteed permanently.
-No warranties for speed, compatibility, or performance.
-5. Liability
-We are not liable for device issues, data loss, account problems, or system damage from using this site.
-6. Changes
-Terms may be updated at any time; continued use means acceptance.
-7. Law
-Goverened by local laws.`,
-    privacyContent: `Privacy Policy
-1. Data Collection
-We do NOT collect personal information such as name, phone, address, or passwords.
-Only local storage for theme and language preferences, no server upload.
-2. Logs
-Basic access logs (time, IP, browser) for security only; not shared with third parties.
-3. Cookies
-Local storage used only for settings; no tracking or advertising.
-4. Third-party Links
-Links to QQ, Bilibili, GitHub have their own policies; we are not responsible for them.
-5. Security
-Reasonable measures to protect data, but no absolute security guarantee.
-6. Children
-Not intended for children under 13.
-7. Updates
-Policy may change; significant changes will be posted.
-8. Contact
-Reach us via QQ group if you have questions.`,
-    texts: ["Free, No Ads","Safe & Clean","Stable Updates","Mods Make It Better","Community","Passion","Create"]
-  },
-  ru: {
-    title: "TLDWorkshop",
-    site_title: "TLDWorkshop",
-    release_version: "Вер",
-    os: "ОС",
-    version: "Вер",
-    download: "Скачать",
-    windows: "Windows",
-    linux_no: "Linux",
-    mod_loader: "Загрузчик",
-    qq_group: "QQ",
-    bilibili: "Bilibili",
-    visit: "Посещ",
-    agreement: "Прав",
-    user: "Усл",
-    privacy: "Конф",
-    agreement_content: `1. Характер сайта
-Это неофициальная платформа, предоставляющая бесплатные инструменты, переводы и модификации без коммерческой цели。
-2. Авторские права
-Все права на игру принадлежат официальным разработчикам. Контент только для обучения。
-3. Риски использования
-Пользователь использует файлы на свой страх и риск。
-4. Услуги
-Бесплатно, без рекламы и скрытых программ. Контент удалим по запросу официальных разработчиков。
-5. Права
-Мы оставляем за собой право изменять правила。`,
-    userContent: `Пользовательское соглашение
-1. Возраст
-Пользователь должен быть старше 18 лет или использовать под присмотром。
-2. Правила
-Запрещено использовать контент в незаконных целях。
-Запрещено взламывать файлы и изменять их。
-3. Обязанности
-Соблюдайте законы и уважайте авторские права。
-4. Услуги
-Бесплатные загрузки без гарантий постоянной работы。
-5. Ответственность
-Мы не отвечаем за поломки устройства, потерю данных и проблемы с аккаунтами。
-6. Изменения
-Правила могут обновляться。
-7. Закон
-Действует местное законодательство。`,
-    privacyContent: `Политика конфиденциальности
-1. Сбор данных
-Мы НЕ собираем личные данные: имя, телефон, пароли。
-Сохраняем только тему и язык локально в браузере。
-2. Логи
-Записываем только время доступа, IP и браузер для безопасности。
-3. Файлы cookie
-Используем только для настроек, без рекламы и отслеживания。
-4. Ссылки
-Ссылки на QQ, Bilibili и GitHub имеют свои политики。
-5. Безопасность
-Принимаем меры для защиты данных, но без абсолютной гарантии。
-6. Дети
-Сервис не предназначен для детей до 13 лет。
-7. Обновления
-Политика может изменяться。
-8. Связь
-Свяжитесь с нами через QQ-группу。`,
-    texts: ["Бесплатно","Безопасно","Стабильно","Моды","Любовь","Сообщество","Творчество"]
-  }
-};
-let currentLang = localStorage.getItem('lang') || 'zh';
-let textIndex = 0, textTimer;
-const root = document.documentElement;
-const textBox = document.getElementById('textBox');
-const visitEl = document.getElementById('visit');
-const toast = document.getElementById('toast');
-const toTop = document.getElementById('toTop');
-function showToast(msg) {
-  toast.textContent = msg;
-  toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 1300);
-}
-function updateText() {
-  const arr = i18n[currentLang].texts;
-  textBox.style.opacity = 0;
-  setTimeout(() => {
-    textBox.textContent = arr[textIndex % arr.length];
-    textBox.style.opacity = 1;
-    textIndex++;
-  }, 200);
-}
-function restartText() {
-  clearInterval(textTimer);
-  textIndex = 0;
-  updateText();
-  textTimer = setInterval(updateText, 3600);
-}
-// 访问量：只首次进入+1，刷新不重复+1
-function addVisit() {
-  let hasCount = sessionStorage.getItem('hasCount');
-  if(hasCount) return;
-  let cnt = localStorage.getItem('visit') || 0;
-  cnt++;
-  localStorage.setItem('visit', cnt);
-  sessionStorage.setItem('hasCount','1');
-}
-function renderLang() {
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    el.style.opacity = '0';
-    setTimeout(() => {
-      const k = el.dataset.i18n;
-      if (i18n[currentLang][k]) el.textContent = i18n[currentLang][k];
-      el.style.opacity = '1';
-    }, 150);
-  });
-  document.title = i18n[currentLang].title;
-  restartText();
-  document.getElementById('agreementContent').textContent = i18n[currentLang].agreement_content;
-  document.getElementById('userContent').textContent = i18n[currentLang].userContent;
-  document.getElementById('privacyContent').textContent = i18n[currentLang].privacyContent;
-}
-function openModal(m) {
-  m.style.display = 'flex';
-  setTimeout(() => m.classList.add('show'), 10);
-}
-function closeModal(m) {
-  m.classList.remove('show');
-  setTimeout(() => m.style.display = 'none', 300);
-}
-document.getElementById('themeToggle').onclick = () => {
-  const isDark = root.getAttribute('data-theme') === 'dark';
-  root.setAttribute('data-theme', isDark ? 'light' : 'dark');
-  localStorage.setItem('theme', isDark ? 'light' : 'dark');
-};
-document.addEventListener('DOMContentLoaded', () => {
-  const savedTheme = localStorage.getItem('theme') || 'light';
-  root.setAttribute('data-theme', savedTheme);
-  renderLang();
-  addVisit();
-  let cnt = localStorage.getItem('visit')||0;
-  visitEl.textContent = `${i18n[currentLang].visit}：${cnt}`;
+<header class="topbar glass">
+ <div class="brand">TLD · PC WORKSHOP</div>
+ <button class="iconbtn" id="themeToggle" aria-label="切换主题"><i class="fa-solid fa-moon"></i></button>
+ <a class="iconbtn" href="https://gitlab.com/XLDev/workshop-tld" target="_blank" rel="noopener noreferrer" aria-label="GitLab"><i class="fa-brands fa-gitlab"></i></a>
+</header>
 
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.classList.remove('active');
-    if (btn.dataset.lang === currentLang) btn.classList.add('active');
-    btn.onclick = () => {
-      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentLang = btn.dataset.lang;
-      localStorage.setItem('lang', currentLang);
-      renderLang();
-      visitEl.textContent = `${i18n[currentLang].visit}：${localStorage.getItem('visit')||0}`;
-    };
+<main>
+<section class="hero glass">
+ <div class="kicker">维护者邮箱:3807617703@qq.com</div>
+ <h1>The Long Drive<br><span></span></h1>
+ <p class="lead" id="heroDesc">TLDWorkshop 社区工具下载与《The Long Drive》PC 模组资料库。浏览社区工具、检索模组信息、查看详情与预览，并从原始来源获取文件。</p>
+ <div class="hero-actions">
+  <a class="action" href="#downloads"><i class="fa-solid fa-download"></i><span id="browseLabel">社区下载</span></a>
+  <a class="action secondary" href="#browse"><i class="fa-solid fa-layer-group"></i><span id="catalogJump">浏览模组</span></a>
+  <a class="action secondary" href="https://store.steampowered.com/app/1017180/The_Long_Drive/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-steam"></i>Steam</a>
+ </div>
+</section>
+
+
+<section class="panel glass" id="downloads">
+  <div class="section-head">
+    <h2 class="section-title"><i class="fa-solid fa-download"></i><span id="downloadsTitle">社区工具下载</span></h2>
+    <span class="muted small" id="downloadsCount">3 个项目</span>
+  </div>
+  <div class="download-grid">
+    <article class="download-card">
+      <div class="download-icon"><i class="fa-brands fa-windows"></i></div>
+      <div class="download-info">
+        <span class="download-tag">WINDOWS · 04-16</span>
+        <h3 id="downloadChineseTitle">长途车间汉化版</h3>
+        <p id="downloadChineseMeta">Windows · 8.6.3 C#</p>
+      </div>
+      <a class="btn primary download-link" href="https://gitlab.com/XLDev/TLDMod/-/raw/main/%E9%95%BF%E9%80%94%E8%BD%A6%E9%97%B4%E6%B1%89%E5%8C%96%E7%89%88__1_.exe" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i><span data-download-label>下载</span></a>
+    </article>
+    <article class="download-card">
+      <div class="download-icon"><i class="fa-solid fa-box-open"></i></div>
+      <div class="download-info">
+        <span class="download-tag">OFFLINE · DLL + ZIP</span>
+        <h3 id="downloadLinuxTitle">模组加载器离线版</h3>
+        <p id="downloadLinuxMeta">离线文件：TLDLoader.dll 与 ModLoader.zip</p>
+      </div>
+      <a class="btn primary download-link" href="https://gitlab.com/KolbenLP/WorkshopTLDMods/-/raw/WorkshopDatabase8.6/Workshop/TLDLoader.dll?ref_type=heads&inline=false" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i>下载 TLDLoader.dll</a>
+      <a class="btn ghost download-link" href="https://gitlab.com/KolbenLP/WorkshopTLDMods/-/raw/WorkshopDatabase8.6/Workshop/ModLoader.zip?ref_type=heads&inline=false" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-zipper"></i>下载 ModLoader.zip</a>
+    </article>
+    <article class="download-card">
+      <div class="download-icon"><i class="fa-solid fa-shop"></i></div>
+      <div class="download-info">
+        <span class="download-tag">OFFICIAL · WORKSHOP</span>
+        <h3 id="downloadLoaderTitle">官方车间</h3>
+        <p id="downloadLoaderMeta">The Long Drive Workshop 官方程序</p>
+      </div>
+      <a class="btn primary download-link" href="https://gitlab.com/KolbenLP/WorkshopTLDMods/-/raw/WorkshopDatabase8.6/Workshop/TLDworkshop.exe?ref_type=heads&inline=false" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i><span data-download-label>下载官方车间</span></a>
+    </article>
+  </div>
+</section>
+
+<section class="panel glass" id="browse">
+ <div class="section-head">
+  <h2 class="section-title"><i class="fa-solid fa-compass"></i><span id="catalogTitle">模组目录</span></h2>
+  <span class="muted small" id="sourceStatus">正在连接数据库…</span>
+ </div>
+ <div class="toolbar">
+  <div class="search-wrap"><input class="field" id="search" type="search" placeholder="搜索模组名称、作者、描述…" autocomplete="off"></div>
+  <select class="field" id="sort">
+   <option value="default">默认排序</option>
+   <option value="name">名称 A–Z</option>
+   <option value="author">作者 A–Z</option>
+   <option value="version">版本</option>
+   <option value="date">日期（新→旧）</option>
+  </select>
+  <select class="field" id="pageSize">
+   <option value="12">每页 12 项</option>
+   <option value="24">每页 24 项</option>
+   <option value="48">每页 48 项</option>
+   <option value="all">显示全部</option>
+  </select>
+ </div>
+ <div class="stats">
+  <span class="stat"><b id="totalCount">—</b> <span id="totalLabel">个模组</span></span>
+  <span class="stat"><b id="categoryCount">—</b> <span id="categoryLabel">个分类</span></span>
+  <span class="stat"><i class="fa-regular fa-clock"></i> <span id="updatedLabel">GitLab API 实时读取</span></span>
+ </div>
+ <div class="source-tools">
+  <button class="btn ghost" id="reloadData" type="button"><i class="fa-solid fa-rotate"></i><span id="reloadDataText">重新加载数据库</span></button>
+  <label class="btn ghost" for="jsonFile"><i class="fa-solid fa-file-arrow-up"></i><span id="importJsonText">导入 JSON 文件</span></label>
+  <input id="jsonFile" type="file" accept=".json,application/json" hidden>
+ </div>
+ <div class="category-row" id="categories" style="margin-top:15px"><button class="chip active" data-category="all">全部</button></div>
+ <div id="results" class="loading"><i class="fa-solid fa-circle-notch fa-spin"></i><div>正在读取模组数据库…</div></div>
+ <div class="pager" id="pager" hidden>
+  <button id="prevPage">上一页</button>
+  <span class="small muted" id="pageInfo"></span>
+  <button id="nextPage">下一页</button>
+ </div>
+</section>
+
+
+<footer>
+  THE LONG DRIVE · COMMUNITY WORKSHOP<br>
+  <span id="footerText">社区工具下载 · PC 模组数据库</span>
+  <div class="legal-links">
+    <button type="button" data-legal="terms" id="termsButton">用户协议</button>
+    <span>·</span>
+    <button type="button" data-legal="privacy" id="privacyButton">隐私政策</button>
+    <span>·</span>
+    <button type="button" data-legal="disclaimer" id="disclaimerButton">免责声明</button>
+  </div>
+</footer>
+</main>
+
+<button id="toTop" aria-label="返回顶部"><i class="fa-solid fa-arrow-up"></i></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<div class="overlay" id="legalOverlay" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+  <div class="dialog legal-dialog">
+    <div class="dialog-head">
+      <div>
+        <div class="dialog-title" id="legalTitle">用户协议</div>
+        <div class="small muted" id="legalUpdated">请在使用本站前阅读相关说明</div>
+      </div>
+      <button class="close" id="closeLegal" aria-label="关闭">×</button>
+    </div>
+    <article class="legal-content" id="legalContent"></article>
+    <div class="legal-bottom">
+      <button class="btn primary" type="button" id="legalConfirm">我已阅读</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailName">
+ <div class="dialog">
+  <div class="dialog-head">
+   <div class="dialog-title" id="detailName">Mod</div>
+   <button class="close" id="closeDetail" aria-label="关闭">×</button>
+  </div>
+  <img id="detailImage" class="preview-image" alt="模组预览图片" hidden>
+  <div id="detailMeta"></div>
+  <h3 style="font-size:15px;margin:17px 0 7px" id="descriptionTitle">模组介绍</h3>
+  <div class="detail-text" id="detailDescription"></div>
+  <div id="changeWrap">
+   <h3 style="font-size:15px;margin:17px 0 7px" id="changeTitle">更新日志</h3>
+   <div class="detail-text" id="detailChange"></div>
+  </div>
+  <div class="mod-actions" style="margin-top:18px">
+   <button class="btn primary" id="detailDownload" type="button"><i class="fa-solid fa-download"></i><span id="detailDownloadText">下载 DLL</span></button>
+   <button class="btn ghost" id="copyLink"><i class="fa-regular fa-copy"></i><span id="copyText">复制链接</span></button>
+  </div>
+ </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+(()=>{'use strict';
+
+const DB_URL='https://gitlab.com/XLDev/workshop-tld/-/raw/WorkshopDatabase8.6/modlist_3.json';
+const DB_API_RAW='https://gitlab.com/api/v4/projects/81939812/repository/files/modlist_3.json/raw?ref=WorkshopDatabase8.6';
+const DB_CACHE_KEY='tld-workshop-modlist-cache-v2';
+const DB_CACHE_TTL=10*60*1000;
+
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+
+const dict={
+zh:{
+desc:'TLDWorkshop 社区工具下载与《The Long Drive》PC 模组资料库。浏览社区工具、检索模组信息、查看详情与预览，并从原始来源获取文件。',
+browse:'浏览模组',catalog:'模组目录',search:'搜索模组名称、作者、描述…',all:'全部',loading:'正在读取模组数据库…',total:'个模组',cats:'个分类',about:'使用说明',
+info1:'此数据库主要收录电脑版 DLL 模组，请确认游戏版本及加载器兼容性。',
+info2:'点击卡片的详情按钮查看完整说明、更新日志、依赖项和图片。',
+info3:'下载按钮会自动识别 DLL 或 ZIP。ZIP 将提取 DLL，并将 Asset 目录整理为 Asset.zip 下载。',
+notice:'提示：模组由第三方作者制作，安装前请备份存档，并阅读模组自身说明及依赖要求。本站仅展示数据库信息，不代表对模组安全性或兼容性的保证。',
+preview:'预览与详情',download:'下载文件',description:'模组介绍',change:'更新日志',downloadBtn:'下载并解压',copy:'复制链接',copied:'链接已复制',
+noData:'没有找到符合条件的模组',noImage:'暂无预览图片',allPage:'显示全部',page:'第 {a} / {b} 页',source:'数据库已连接',error:'数据库读取失败',
+retry:'在线读取失败。可以重试，或直接选择下载到本机的 JSON 文件导入。',
+defaultSort:'默认排序',nameSort:'名称 A–Z',authorSort:'作者 A–Z',versionSort:'版本',dateSort:'日期（新→旧）',
+dependency:'依赖项',category:'分类',author:'作者',versionLabel:'版本',date:'更新日期',file:'文件名',refresh:'重新加载',
+footer:'第三方社区资料索引 · 数据来自 GitLab Workshop Database'
+},
+en:{
+desc:'A community mod index for the Windows PC version of The Long Drive. Loads the Workshop JSON and lets you browse descriptions, authors, versions, categories and preview images, with direct DLL downloads.',
+browse:'Browse mods',catalog:'Mod catalog',search:'Search name, author or description…',all:'All',loading:'Loading mod database…',total:'mods',cats:'categories',about:'How to use',
+info1:'This database mainly lists PC DLL mods. Check game and loader compatibility before installing.',
+info2:'Open a card’s details to read the full description, changelog, dependencies and view its image.',
+info3:'Download opens the original DLL link supplied by the database. Your browser may ask where to save it.',
+notice:'Mods are made by third-party authors. Back up saves and read each mod’s notes and dependencies before installing. This site displays database information only and does not guarantee safety or compatibility.',
+preview:'Preview & details',download:'Downloads',description:'Description',change:'Changelog',downloadBtn:'Download DLL',copy:'Copy link',copied:'Link copied',
+noData:'No mods match your search',noImage:'No preview image',allPage:'Show all',page:'Page {a} / {b}',source:'Database connected',error:'Could not load database',
+retry:'Online loading failed. Retry, or import a JSON file saved on your device.',
+defaultSort:'Default order',nameSort:'Name A–Z',authorSort:'Author A–Z',versionSort:'Version',dateSort:'Date (newest)',
+dependency:'Dependencies',category:'Category',author:'Author',versionLabel:'Version',date:'Date',file:'File name',refresh:'Reload',
+footer:'Community index · Source: GitLab Workshop Database'
+},
+ru:{
+desc:'Каталог сторонних модификаций для Windows-версии The Long Drive. Загружает Workshop JSON, показывает описание, автора, версию, категорию и изображения, а также позволяет скачать DLL.',
+browse:'Моды',catalog:'Каталог модов',search:'Поиск по названию, автору или описанию…',all:'Все',loading:'Загрузка базы модов…',total:'модов',cats:'категорий',about:'Информация',
+info1:'В базе представлены в основном DLL-моды для ПК. Проверьте совместимость игры и загрузчика.',
+info2:'Откройте подробности карточки, чтобы увидеть описание, журнал изменений, зависимости и изображение.',
+info3:'Кнопка загрузки открывает исходную ссылку DLL. Браузер может запросить место сохранения.',
+notice:'Моды созданы сторонними авторами. Перед установкой сделайте резервную копию сохранений и проверьте зависимости. Сайт только отображает данные и не гарантирует безопасность или совместимость.',
+preview:'Просмотр и сведения',download:'Загрузка',description:'Описание',change:'Список изменений',downloadBtn:'Скачать DLL',copy:'Копировать ссылку',copied:'Ссылка скопирована',
+noData:'Моды не найдены',noImage:'Нет изображения',allPage:'Показать все',page:'Страница {a} / {b}',source:'База подключена',error:'Не удалось загрузить базу',
+retry:'Не удалось загрузить базу. Повторите попытку или импортируйте JSON-файл с устройства.',
+defaultSort:'По умолчанию',nameSort:'Имя A–Z',authorSort:'Автор A–Z',versionSort:'Версия',dateSort:'Сначала новые',
+dependency:'Зависимости',category:'Категория',author:'Автор',versionLabel:'Версия',date:'Дата',file:'Имя файла',refresh:'Обновить',
+footer:'Каталог сообщества · Источник: GitLab Workshop Database'
+}
+};
+
+
+const legalDocs={
+zh:{
+ terms:{title:'用户协议',subtitle:'使用本站下载服务及浏览数据库前，请阅读本协议。',sections:[
+ ['一、服务性质','TLDWorkshop 是由社区维护的非官方第三方资料与下载页面，提供社区工具下载入口及《The Long Drive》PC 模组数据库索引。本站不隶属于游戏开发商或发行商。'],
+ ['二、使用资格与规则','使用者应具备相应民事行为能力；未成年人应在监护人指导下使用。用户须遵守所在地法律法规，不得利用本站内容从事违法、侵权、欺诈、恶意传播或其他损害他人权益的行为。'],
+ ['三、知识产权','游戏名称、商标及游戏相关资产归其各自权利人所有。模组及相关文件的权利归原作者或相应权利人所有。除明确标注为本站原创的页面设计内容外，本站不主张拥有第三方作品的权利。转载、修改或再分发文件前，应取得权利人许可并遵守其授权条件。'],
+ ['四、下载与第三方内容','下载文件、模组说明、图片及外部链接可能由第三方提供。用户应自行核对来源、版本、依赖项和兼容性，并在安装前备份游戏文件与存档。本站可因维护、来源失效或权利人要求而调整、暂停或移除内容。'],
+ ['五、禁止行为','不得攻击、干扰或破坏本站及其数据源；不得利用本站传播恶意软件、违法内容或侵犯他人权利的材料；不得冒用作者或社区身份误导他人。'],
+ ['六、协议变更','本站可根据运营和法律要求更新本协议。更新内容自页面发布时起适用。继续使用本站即表示已阅读更新内容。'],
+ ['七、联系与争议','如发现内容涉及权利争议或存在安全问题，请通过项目发布页面联系维护者。争议处理应遵循适用法律法规。']
+ ]},
+ privacy:{title:'隐私政策',subtitle:'本政策说明网页运行时可能涉及的数据及其用途。',sections:[
+ ['一、本站不主动索取个人信息','本站页面本身不会要求用户提交姓名、电话号码、住址、账号密码或支付信息。请勿在公开反馈或外部链接中提交不必要的敏感信息。'],
+ ['二、本地设置','主题、语言等偏好可能保存在浏览器本地存储中，以便下次访问时恢复。这些设置通常只保存在当前浏览器，不会由本页面主动上传。清除浏览器站点数据可移除这些设置。'],
+ ['三、网络请求与第三方服务','为读取模组数据库、显示预览图或打开下载文件，网页会向 GitLab 等内容来源发起请求。相关服务可能按照其自身政策处理访问日志、IP 地址、设备及浏览器信息。本站无法控制第三方服务的数据处理方式。'],
+ ['四、Cookie 与追踪','本站功能不以广告画像或跨站追踪为目的。浏览器、托管平台或第三方资源可能使用其自身的 Cookie 或技术记录请求，具体以相关服务提供方政策为准。'],
+ ['五、数据安全与保留','本站不建立用户个人资料库。浏览器本地数据由用户设备和浏览器管理；第三方平台的日志保留及安全措施由其运营方负责。互联网传输无法保证绝对安全。'],
+ ['六、未成年人','本站不是面向儿童设计的服务。未成年人应在监护人指导下访问和下载。'],
+ ['七、政策更新与联系','本政策可能随页面功能或第三方服务变化而更新。若对隐私事项有疑问，可通过项目发布页面联系维护者。']
+ ]},
+ disclaimer:{title:'免责声明',subtitle:'下载和安装第三方文件前，请确认你理解以下风险。',sections:[
+ ['一、非官方性质','本站为玩家社区维护的非官方索引与分享页面，与《The Long Drive》的开发商、发行商及 Steam 平台不存在官方隶属或背书关系。'],
+ ['二、文件来源与安全','本站展示的模组及工具可能由第三方作者制作或托管。虽然页面会尽力展示来源信息，但无法对所有文件进行持续、完整的安全审计，也不保证文件绝对无病毒、无错误或适用于所有设备。下载后请使用可信安全软件检查文件。'],
+ ['三、兼容性与数据风险','模组可能与游戏版本、其他模组、加载器或系统环境不兼容，可能导致崩溃、存档损坏或数据丢失。安装前请备份存档和原始文件，并遵循作者提供的安装说明。'],
+ ['四、外部链接与服务可用性','数据库、图片和下载链接由外部平台提供，可能出现失效、限流、内容变更或服务中断。本站不保证链接永久有效、下载速度或第三方服务持续可用。'],
+ ['五、用户自主决定','用户应自行判断是否下载、安装和使用相关文件，并承担由自身设备环境、第三方软件或不当操作带来的风险。法律不允许排除或限制的责任不因本声明而被排除。'],
+ ['六、版权与下架','如权利人认为页面收录内容侵犯其合法权益，请通过项目发布页面联系维护者并提供必要说明；核实后将及时处理。']
+ ]}
+},
+en:{
+ terms:{title:'Terms of Use',subtitle:'Please read these terms before using downloads or browsing the catalog.',sections:[
+ ['1. Nature of the service','TLDWorkshop is an unofficial, community-maintained resource and download page. It provides community tool links and an index of The Long Drive PC mods. It is not affiliated with or endorsed by the game developer or publisher.'],
+ ['2. Eligibility and conduct','Users must have the legal capacity required in their location. Minors should use the site with a guardian’s guidance. You must follow applicable laws and must not use the site for unlawful, infringing, deceptive, malicious or harmful activity.'],
+ ['3. Intellectual property','Game names, trademarks and game assets belong to their respective owners. Mods and related files belong to their authors or rights holders. The site does not claim ownership of third-party works. Obtain permission and follow applicable licenses before redistribution or modification.'],
+ ['4. Downloads and third-party content','Files, descriptions, images and external links may be supplied by third parties. Check source, version, dependencies and compatibility yourself, and back up game files and saves before installation. Content may be changed, suspended or removed for maintenance, broken sources or rights-holder requests.'],
+ ['5. Prohibited activity','Do not attack or disrupt this site or its data sources, distribute malware or unlawful material, infringe others’ rights, or impersonate authors or community members.'],
+ ['6. Changes','These terms may be updated to reflect operational or legal requirements. Updates apply when published. Continued use indicates that you have reviewed the updated terms.'],
+ ['7. Contact and disputes','For rights or safety concerns, contact the maintainer through the project page. Disputes are subject to applicable laws.']
+ ]},
+ privacy:{title:'Privacy Policy',subtitle:'This policy explains data that may be involved when this page operates.',sections:[
+ ['1. No direct collection','This page does not ask users to submit names, phone numbers, addresses, passwords or payment details. Avoid sharing unnecessary sensitive information in public feedback or external services.'],
+ ['2. Local preferences','Theme and language preferences may be stored in your browser’s local storage to restore them on future visits. These settings are generally kept in your browser and are not actively uploaded by this page. Clearing site data removes them.'],
+ ['3. Network requests and third parties','To load the mod database, preview images or downloads, the page may send requests to GitLab and other content providers. Those providers may process access logs, IP addresses, device and browser information under their own policies. The site cannot control their data practices.'],
+ ['4. Cookies and tracking','The site does not use its core features for advertising profiles or cross-site tracking. Browsers, hosting providers or third-party resources may use their own cookies or request logs; consult their policies for details.'],
+ ['5. Security and retention','The site does not maintain a user profile database. Local browser data is managed by your device and browser. Retention and security of third-party logs are managed by those providers. Internet transmission cannot be guaranteed to be completely secure.'],
+ ['6. Children','This site is not designed for children. Minors should access and download content under a guardian’s guidance.'],
+ ['7. Updates and contact','This policy may change as site features or third-party services change. Contact the maintainer through the project page with privacy questions.']
+ ]},
+ disclaimer:{title:'Disclaimer',subtitle:'Understand the risks before downloading or installing third-party files.',sections:[
+ ['1. Unofficial status','This is an unofficial player-community index and sharing page. It is not affiliated with or endorsed by the developers, publisher or Steam platform for The Long Drive.'],
+ ['2. File sources and security','Mods and tools may be created or hosted by third parties. The page makes reasonable efforts to show source information, but cannot continuously and completely audit every file or guarantee that files are free of malware, errors or compatibility issues. Scan downloaded files with trusted security software.'],
+ ['3. Compatibility and data risks','Mods may conflict with game versions, other mods, loaders or system environments and may cause crashes, save corruption or data loss. Back up saves and original files before installation and follow the author’s instructions.'],
+ ['4. External links and availability','Databases, images and download links are hosted by external services and may become unavailable, rate-limited, changed or interrupted. The site does not guarantee permanent links, download speed or uninterrupted third-party services.'],
+ ['5. User responsibility','Users decide independently whether to download, install or use files and assume risks arising from their device, third-party software or improper operation. Nothing here excludes liability that cannot legally be excluded or limited.'],
+ ['6. Rights and removal','If a rights holder believes listed content infringes their rights, contact the maintainer through the project page with relevant details. The issue will be reviewed and addressed as appropriate.']
+ ]}
+},
+ru:{
+ terms:{title:'Условия использования',subtitle:'Прочитайте условия перед загрузкой файлов и просмотром каталога.',sections:[
+ ['1. Характер сервиса','TLDWorkshop — неофициальная страница ресурсов и загрузок, поддерживаемая сообществом. Она содержит ссылки на инструменты и каталог модификаций The Long Drive для ПК. Сайт не связан с разработчиком или издателем игры.'],
+ ['2. Правила использования','Пользователи должны соблюдать применимое законодательство. Несовершеннолетним рекомендуется пользоваться сайтом под присмотром родителей или опекунов. Запрещены незаконные, нарушающие права, мошеннические и вредоносные действия.'],
+ ['3. Интеллектуальная собственность','Названия игр, товарные знаки и игровые материалы принадлежат соответствующим правообладателям. Моды и файлы принадлежат их авторам или правообладателям. Перед распространением или изменением файлов получите разрешение и соблюдайте условия лицензии.'],
+ ['4. Загрузки и сторонние материалы','Файлы, описания, изображения и ссылки могут предоставляться третьими лицами. Проверяйте источник, версию, зависимости и совместимость; перед установкой создавайте резервные копии файлов игры и сохранений. Материалы могут быть изменены или удалены.'],
+ ['5. Запрещённые действия','Запрещено атаковать сайт или источники данных, распространять вредоносные и незаконные материалы, нарушать права других лиц или выдавать себя за авторов и участников сообщества.'],
+ ['6. Изменения условий','Условия могут обновляться по эксплуатационным или юридическим причинам. Изменения вступают в силу после публикации. Продолжение использования означает ознакомление с ними.'],
+ ['7. Контакты и споры','По вопросам авторских прав и безопасности свяжитесь с сопровождающим через страницу проекта. Споры регулируются применимым законодательством.']
+ ]},
+ privacy:{title:'Политика конфиденциальности',subtitle:'Здесь описаны данные, которые могут обрабатываться при работе страницы.',sections:[
+ ['1. Сбор данных','Страница не запрашивает имя, телефон, адрес, пароли или платёжные данные. Не публикуйте лишнюю конфиденциальную информацию в отзывах и сторонних сервисах.'],
+ ['2. Локальные настройки','Тема и язык могут сохраняться в локальном хранилище браузера для последующих посещений. Обычно эти настройки остаются в браузере и не отправляются этой страницей на сервер. Очистка данных сайта удаляет их.'],
+ ['3. Сетевые запросы и сторонние сервисы','Для загрузки базы модов, изображений и файлов страница обращается к GitLab и другим поставщикам. Они могут обрабатывать журналы доступа, IP-адреса и сведения об устройстве согласно собственным правилам. Сайт не контролирует их практики.'],
+ ['4. Cookie и отслеживание','Основные функции сайта не предназначены для рекламного профилирования или межсайтового отслеживания. Браузер, хостинг или сторонние ресурсы могут использовать собственные Cookie и журналы запросов.'],
+ ['5. Безопасность и хранение','Сайт не ведёт базу профилей пользователей. Локальные данные управляются браузером и устройством. Сроки хранения и защита журналов сторонних сервисов определяются их операторами. Абсолютная безопасность передачи данных не гарантируется.'],
+ ['6. Несовершеннолетние','Сайт не предназначен специально для детей. Несовершеннолетним рекомендуется пользоваться им под присмотром родителей или опекунов.'],
+ ['7. Обновления и связь','Политика может обновляться при изменении функций сайта или сторонних сервисов. По вопросам конфиденциальности обратитесь к сопровождающему через страницу проекта.']
+ ]},
+ disclaimer:{title:'Отказ от ответственности',subtitle:'Ознакомьтесь с рисками перед загрузкой и установкой сторонних файлов.',sections:[
+ ['1. Неофициальный статус','Это неофициальный каталог и страница сообщества игроков. Она не связана с разработчиками, издателем или платформой Steam игры The Long Drive.'],
+ ['2. Источники файлов и безопасность','Моды и инструменты могут создаваться или размещаться третьими лицами. Сайт старается указывать источники, но не может постоянно и полностью проверять каждый файл или гарантировать отсутствие вредоносного кода, ошибок и проблем совместимости. Проверяйте загрузки надёжным защитным ПО.'],
+ ['3. Совместимость и риск потери данных','Моды могут конфликтовать с версиями игры, другими модами, загрузчиками или системой, вызывая сбои, повреждение сохранений или потерю данных. Перед установкой создавайте резервные копии и следуйте инструкциям автора.'],
+ ['4. Внешние ссылки и доступность','Базы данных, изображения и ссылки размещены на внешних сервисах и могут перестать работать, ограничиваться или изменяться. Сайт не гарантирует постоянную доступность ссылок и сторонних сервисов.'],
+ ['5. Ответственность пользователя','Пользователь самостоятельно решает, загружать и устанавливать ли файлы, и принимает риски, связанные с устройством, сторонним ПО или неправильными действиями. Это не исключает ответственность, которую нельзя ограничить по закону.'],
+ ['6. Права и удаление материалов','Если правообладатель считает, что материал нарушает его права, свяжитесь с сопровождающим через страницу проекта и предоставьте необходимые сведения. Обращение будет рассмотрено.']
+ ]}
+}
+};
+function renderLegalDoc(kind){
+ const doc=legalDocs[lang]?.[kind]||legalDocs.zh[kind];
+ $('#legalTitle').textContent=doc.title;
+ $('#legalUpdated').textContent=doc.subtitle;
+ const root=$('#legalContent'); root.replaceChildren();
+ doc.sections.forEach(([heading,body])=>{
+  const h=document.createElement('h3'); h.textContent=heading;
+  const p=document.createElement('p'); p.textContent=body;
+  root.append(h,p);
+ });
+}
+let currentLegal='terms';
+function openLegal(kind){
+ currentLegal=kind; renderLegalDoc(kind);
+ $('#legalOverlay').classList.add('show');
+ document.body.style.overflow='hidden';
+ $('#closeLegal').focus();
+}
+function closeLegal(){
+ $('#legalOverlay').classList.remove('show');
+ document.body.style.overflow='';
+}
+
+let lang='zh',mods=[],category='all',page=1,currentMod=null,toastTimer;
+
+const tr=k=>dict[lang][k]||dict.zh[k]||k;
+
+function toast(s){
+ const el=$('#toast');
+ el.textContent=s;
+ el.classList.add('show');
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.classList.remove('show'),1900);
+}
+
+function safe(v){return v==null?'':String(v)}
+
+function norm(x){
+ return {
+  Name:safe(x.Name||x.name||x.Title||'未命名模组'),
+  Version:safe(x.Version||x.version),
+  Author:safe(x.Author||x.author||'未知'),
+  Description:safe(x.Description||x.description),
+  Date:safe(x.Date||x.date),
+  Link:safe(x.Link||x.link||x.Download||''),
+  PictureLink:safe(x.PictureLink||x.pictureLink||x.Image||''),
+  FileName:safe(x.FileName||x.fileName||''),
+  Category:safe(x.Category||x.category||'未分类'),
+  Changelog:safe(x.Changelog||x.changelog),
+  Dependency:safe(x.Dependency||x.dependency)
+ };
+}
+
+function validUrl(s){
+ try{
+  const u=new URL(s,location.href);
+  return ['http:','https:'].includes(u.protocol)?u.href:'';
+ }catch{return ''}
+}
+
+function parseDate(s){
+ const m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+ if(m)return new Date(+m[3],+m[2]-1,+m[1]).getTime()||0;
+ const t=Date.parse(s);
+ return Number.isFinite(t)?t:0;
+}
+
+function setTheme(t){
+ document.documentElement.dataset.theme=t;
+ try{localStorage.setItem('tldpc-theme',t)}catch{}
+ $('#themeToggle i').className=t==='dark'?'fa-solid fa-sun':'fa-solid fa-moon';
+}
+
+function applyLanguage(){
+ const d=dict[lang];
+ $('#heroDesc').textContent=d.desc;
+ $('#browseLabel').textContent=lang==='en'?'Downloads':lang==='ru'?'Загрузки':'社区下载';
+  if($('#catalogJump'))$('#catalogJump').textContent=lang==='en'?'Browse mods':lang==='ru'?'Каталог модов':'浏览模组';
+ $('#catalogTitle').textContent=d.catalog;
+ $('#search').placeholder=d.search;
+ $('#aboutTitle').textContent=d.about;
+ $('#info1').textContent=d.info1;
+ $('#info2').textContent=d.info2;
+ $('#info3').textContent=d.info3;
+ $('#notice').textContent=d.notice;
+ $('#previewTitle').textContent=d.preview;
+ $('#downloadTitle').textContent=d.download;
+ $('#descriptionTitle').textContent=d.description;
+ $('#changeTitle').textContent=d.change;
+ $('#detailDownloadText').textContent=d.downloadBtn;
+ $('#copyText').textContent=d.copy;
+ $('#footerText').textContent=d.footer;
+ $('#reloadDataText').textContent=lang==='en'?'Reload database':lang==='ru'?'Обновить базу':'重新加载数据库';
+ $('#importJsonText').textContent=lang==='en'?'Import JSON file':lang==='ru'?'Импорт JSON':'导入 JSON 文件';
+ $('#totalLabel').textContent=d.total;
+ $('#categoryLabel').textContent=d.cats;
+ $('#sort').options[0].text=d.defaultSort;
+ $('#sort').options[1].text=d.nameSort;
+ $('#sort').options[2].text=d.authorSort;
+ $('#sort').options[3].text=d.versionSort;
+ $('#sort').options[4].text=d.dateSort;
+ $$('.langbtn').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+ renderCategories();
+ render();
+}
+
+function renderCategories(){
+ const cats=[...new Set(mods.map(m=>m.Category||'未分类'))].sort((a,b)=>a.localeCompare(b));
+ $('#categoryCount').textContent=cats.length;
+ const wrap=$('#categories');
+ wrap.replaceChildren();
+
+ const add=(label,val)=>{
+  const b=document.createElement('button');
+  b.className='chip'+(category===val?' active':'');
+  b.textContent=label;
+  b.dataset.category=val;
+  b.addEventListener('click',()=>{
+   category=val;
+   page=1;
+   renderCategories();
+   render();
   });
-  const footerBtns = document.querySelectorAll('.footer-bar .footer-btn');
-  footerBtns[0].onclick = () => openModal(document.getElementById('agreementModal'));
-  footerBtns[1].onclick = () => openModal(document.getElementById('userModal'));
-  footerBtns[2].onclick = () => openModal(document.getElementById('privacyModal'));
-  document.querySelectorAll('.modal-close').forEach(btn => {
-    btn.onclick = () => {
-      closeModal(agreementModal);
-      closeModal(userModal);
-      closeModal(privacyModal);
-    };
-  });
-  [agreementModal, userModal, privacyModal].forEach(m => {
-    m.onclick = e => e.target === m && closeModal(m);
-  });
-  document.querySelectorAll('.copy-btn').forEach(btn => {
-    btn.onclick = e => {
-      e.preventDefault();
-      const url = btn.dataset.url;
-      if (!url) return;
-      navigator.clipboard.writeText(url).then(() => {
-        const msg = currentLang === 'zh' ? '复制成功' : currentLang === 'en' ? 'Copied' : 'Скопировано';
-        showToast(msg);
-      });
-    };
-  });
-  window.onscroll = () => {
-    toTop.classList.toggle('show', window.scrollY > 200);
+  wrap.append(b);
+ };
+
+ add(tr('all'),'all');
+ cats.forEach(c=>add(c,c));
+}
+
+function getFiltered(){
+ const q=$('#search').value.trim().toLocaleLowerCase();
+ let a=mods.filter(m=>
+  (category==='all'||m.Category===category)&&
+  (!q||[m.Name,m.Author,m.Description,m.Category,m.FileName,m.Version].join(' ').toLocaleLowerCase().includes(q))
+ );
+
+ const sort=$('#sort').value;
+ if(sort==='name')a.sort((x,y)=>x.Name.localeCompare(y.Name));
+ if(sort==='author')a.sort((x,y)=>x.Author.localeCompare(y.Author));
+ if(sort==='version')a.sort((x,y)=>y.Version.localeCompare(x.Version,undefined,{numeric:true}));
+ if(sort==='date')a.sort((x,y)=>parseDate(y.Date)-parseDate(x.Date));
+ return a;
+}
+
+function render(){
+ const a=getFiltered();
+ const size=$('#pageSize').value==='all'?Math.max(a.length,1):Number($('#pageSize').value);
+ const pages=Math.max(1,Math.ceil(a.length/size));
+ page=Math.min(page,pages);
+ const visible=$('#pageSize').value==='all'?a:a.slice((page-1)*size,page*size);
+
+ $('#totalCount').textContent=mods.length;
+ const root=$('#results');
+ root.replaceChildren();
+
+ if(!visible.length){
+  root.className='empty';
+  root.innerHTML='<i class="fa-solid fa-magnifying-glass"></i><div>'+tr('noData')+'</div>';
+ }else{
+  root.className='mod-grid';
+  visible.forEach(m=>root.append(makeCard(m)));
+ }
+
+ const pager=$('#pager');
+ pager.hidden=a.length<=size;
+ $('#pageInfo').textContent=tr('page').replace('{a}',page).replace('{b}',pages);
+ $('#prevPage').disabled=page<=1;
+ $('#nextPage').disabled=page>=pages;
+}
+
+function makeCard(m){
+ const card=document.createElement('article');
+ card.className='mod-card';
+
+ const thumb=document.createElement('div');
+ thumb.className='thumb';
+ const imageUrl=validUrl(m.PictureLink);
+
+ if(imageUrl){
+  const img=document.createElement('img');
+  img.loading='lazy';
+  img.alt=m.Name+' preview';
+  img.src=imageUrl;
+  img.onerror=()=>{
+   img.remove();
+   const p=document.createElement('i');
+   p.className='fa-regular fa-image placeholder';
+   p.title=tr('noImage');
+   thumb.append(p);
   };
-  toTop.onclick = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  thumb.append(img);
+ }else{
+  const p=document.createElement('i');
+  p.className='fa-regular fa-image placeholder';
+  thumb.append(p);
+ }
+
+ const tag=document.createElement('span');
+ tag.className='tag';
+ tag.textContent=m.Category;
+ thumb.append(tag);
+
+ const body=document.createElement('div');
+ body.className='mod-body';
+
+ const name=document.createElement('h3');
+ name.className='mod-name';
+ name.textContent=m.Name;
+
+ const meta=document.createElement('div');
+ meta.className='meta';
+
+ [m.Author,'v'+(m.Version||'—'),m.Date].filter(Boolean).forEach(v=>{
+  const s=document.createElement('span');
+  s.textContent=v;
+  meta.append(s);
+ });
+
+ const desc=document.createElement('p');
+ desc.className='description';
+ desc.textContent=m.Description||'暂无描述';
+
+ const actions=document.createElement('div');
+ actions.className='mod-actions';
+
+ const detail=document.createElement('button');
+ detail.className='btn ghost';
+ detail.innerHTML='<i class="fa-solid fa-circle-info"></i> '+(lang==='en'?'Details':lang==='ru'?'Подробнее':'详情');
+ detail.addEventListener('click',()=>openDetail(m));
+
+ const dl=document.createElement('button');
+ dl.type='button';
+ dl.className='btn primary';
+ dl.innerHTML='<i class="fa-solid fa-download"></i> '+(lang==='en'?'Download':lang==='ru'?'Скачать':'下载');
+ if(!validUrl(m.Link)){
+  dl.disabled=true;
+  dl.style.opacity='.55';
+ }
+ dl.addEventListener('click',()=>downloadMod(m));
+
+ actions.append(detail,dl);
+ body.append(name,meta,desc,actions);
+ card.append(thumb,body);
+ return card;
+}
+
+function openDetail(m){
+ currentMod=m;
+ $('#detailName').textContent=m.Name;
+
+ const img=$('#detailImage');
+ const url=validUrl(m.PictureLink);
+
+ if(url){
+  img.src=url;
+  img.hidden=false;
+  img.onerror=()=>{img.hidden=true};
+ }else{
+  img.removeAttribute('src');
+  img.hidden=true;
+ }
+
+ const fields=[
+  [tr('author'),m.Author],
+  [tr('versionLabel'),m.Version],
+  [tr('category'),m.Category],
+  [tr('date'),m.Date],
+  [tr('file'),m.FileName],
+  [tr('dependency'),m.Dependency||'无']
+ ];
+
+ const meta=$('#detailMeta');
+ meta.replaceChildren();
+
+ fields.forEach(([k,v])=>{
+  const row=document.createElement('div');
+  row.className='detail-row';
+  const strong=document.createElement('strong');
+  strong.textContent=k;
+  const span=document.createElement('span');
+  span.textContent=v||'—';
+  row.append(strong,span);
+  meta.append(row);
+ });
+
+ $('#detailDescription').textContent=m.Description||'暂无描述';
+ $('#detailChange').textContent=m.Changelog||'暂无更新日志';
+ $('#changeWrap').hidden=!m.Changelog;
+
+ const link=validUrl(m.Link);
+ $('#detailDownload').disabled=!link;
+ $('#detailDownload').style.opacity=link?'1':'.5';
+
+ $('#detailOverlay').classList.add('show');
+ document.body.style.overflow='hidden';
+ $('#closeDetail').focus();
+}
+
+function closeDetail(){
+ $('#detailOverlay').classList.remove('show');
+ document.body.style.overflow='';
+}
+
+function decodeBase64Utf8(value){
+ const binary=atob(String(value).replace(/\s/g,''));
+ const bytes=new Uint8Array(binary.length);
+ for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+ return new TextDecoder('utf-8').decode(bytes);
+}
+
+function unwrapGitLabPayload(payload){
+ if(payload&&typeof payload==='object'&&payload.encoding==='base64'&&typeof payload.content==='string'){
+  return JSON.parse(decodeBase64Utf8(payload.content));
+ }
+ if(typeof payload==='string')return JSON.parse(payload);
+ return payload;
+}
+
+function extractMods(payload){
+ const data=unwrapGitLabPayload(payload);
+ const candidates=[data,data&&data.data,data&&data.result,data&&data.repository];
+
+ for(const candidate of candidates){
+  if(Array.isArray(candidate))return candidate;
+  if(candidate&&Array.isArray(candidate.Mods))return candidate.Mods;
+  if(candidate&&Array.isArray(candidate.mods))return candidate.mods;
+ }
+
+ throw new Error('JSON 格式正确，但没有找到 Mods 数组');
+}
+
+function applyMods(list,source){
+ if(!Array.isArray(list))throw new Error('模组数据不是数组');
+
+ mods=list.filter(x=>x&&typeof x==='object').map(norm);
+ category='all';
+ page=1;
+
+ $('#totalCount').textContent=mods.length;
+
+ $('#updatedLabel').textContent=source==='local'?'已导入本地 JSON':source==='cache'?'已读取本地缓存':'GitLab API · 实时读取';
+
+ $('#sourceStatus').textContent=source==='local'?'本地 JSON 已读取':source==='cache'?'本地缓存已读取':tr('source');
+
+ renderCategories();
+ render();
+
+ toast(source==='local'?'JSON 导入成功':source==='cache'?'已从缓存快速加载':'数据库读取成功');
+}
+
+async function fetchJsonEndpoint(url,timeoutMs=22000){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),timeoutMs);
+
+ try{
+  const response=await fetch(url,{
+   method:'GET',
+   cache:'no-store',
+   credentials:'omit',
+   headers:{Accept:'application/json, text/plain, */*'},
+   signal:controller.signal
+  });
+
+  if(!response.ok)throw new Error('HTTP '+response.status);
+
+  const text=await response.text();
+  if(!text.trim())throw new Error('服务器返回空内容');
+
+  let payload;
+  try{
+   payload=JSON.parse(text);
+  }catch{
+   throw new Error('服务器返回的内容不是有效 JSON（可能被重定向到网页）');
+  }
+
+  return extractMods(payload);
+ }finally{
+  clearTimeout(timer);
+ }
+}
+
+async function load(){
+ const status=$('#sourceStatus');
+ const root=$('#results');
+ let hadCache=false;
+ // 先显示本地缓存，避免每次打开页面都等待 GitLab 网络请求。
+ try{
+  const cached=JSON.parse(localStorage.getItem(DB_CACHE_KEY)||'null');
+  if(cached&&Array.isArray(cached.mods)&&Date.now()-cached.time<DB_CACHE_TTL){
+   applyMods(cached.mods,'cache');
+   status.textContent='已显示缓存，正在检查更新…';
+   hadCache=true;
+  }
+ }catch{}
+ if(!hadCache){
+  status.textContent='正在连接数据库…';
+  root.className='loading';
+  root.innerHTML='<i class="fa-solid fa-circle-notch fa-spin"></i><div>正在读取模组数据库…</div>';
+  $('#pager').hidden=true;
+ }
+ // 首选 GitLab Raw API；仅失败时再回退到原始地址，不再串行请求无用的文件元数据接口。
+ const endpoints=[DB_API_RAW,DB_URL];
+ let lastError='未知错误';
+ for(const endpoint of endpoints){
+  try{
+   const list=await fetchJsonEndpoint(endpoint,12000);
+   applyMods(list,'remote');
+   try{localStorage.setItem(DB_CACHE_KEY,JSON.stringify({time:Date.now(),mods:list}));}catch{}
+   return;
+  }catch(err){
+   console.warn('数据库来源读取失败：',endpoint,err);
+   lastError=err.message||String(err);
+  }
+ }
+ if(hadCache){
+  status.textContent='网络更新失败，当前显示缓存数据';
+  toast('数据库暂时无法更新，已保留缓存');
+  return;
+ }
+ status.textContent='数据库读取失败';
+ root.className='error';
+ root.replaceChildren();
+ const icon=document.createElement('i');
+ icon.className='fa-solid fa-triangle-exclamation';
+ icon.style.fontSize='28px';
+ const p=document.createElement('p');
+ p.textContent='在线读取失败（'+lastError+'）。请重试，或导入本地 JSON 文件。';
+ p.style.margin='10px 0';
+ const retry=document.createElement('button');
+ retry.className='btn primary'; retry.type='button'; retry.textContent='重新加载'; retry.addEventListener('click',load);
+ const importLabel=document.createElement('label');
+ importLabel.className='btn ghost'; importLabel.htmlFor='jsonFile'; importLabel.style.marginLeft='8px'; importLabel.textContent='选择 JSON 文件';
+ root.append(icon,p,retry,importLabel);
+}
+
+async function importJsonFile(file){
+ if(!file)return;
+
+ try{
+  const text=await file.text();
+  const payload=JSON.parse(text);
+  const list=extractMods(payload);
+  applyMods(list,'local');
+ }catch(err){
+  console.error(err);
+  toast('JSON 导入失败：'+err.message);
+ }finally{
+  $('#jsonFile').value='';
+ }
+}
+
+function getGitLabApiRawUrl(rawLink){
+ try{
+  const u=new URL(rawLink);
+  if(u.hostname!=='gitlab.com')return '';
+
+  const marker='/-/raw/';
+  const at=u.pathname.indexOf(marker);
+  if(at<0)return '';
+
+  const projectPath=decodeURIComponent(u.pathname.slice(1,at));
+  const tail=u.pathname.slice(at+marker.length).split('/');
+
+  if(tail.length<2)return '';
+
+  const ref=decodeURIComponent(tail.shift());
+  const filePath=decodeURIComponent(tail.join('/'));
+
+  return 'https://gitlab.com/api/v4/projects/'+
+   encodeURIComponent(projectPath)+
+   '/repository/files/'+
+   encodeURIComponent(filePath)+
+   '/raw?ref='+
+   encodeURIComponent(ref);
+ }catch{
+  return '';
+ }
+}
+
+async function downloadBlob(blob,name){
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url; a.download=name; a.style.display='none';
+ document.body.append(a); a.click(); a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+
+async function downloadMod(m){
+ const raw=validUrl(m&&m.Link);
+ if(!raw){toast('该模组没有有效的下载链接');return;}
+ const url=new URL(raw);
+ const archiveName=decodeURIComponent(url.pathname.split('/').pop()||'mod.zip');
+ const isZip=/\.zip$/i.test(archiveName)||/\.zip(?:$|[?#])/i.test(raw);
+ const fileName=(m.FileName||archiveName||'mod.dll').replace(/[\\/:*?"<>|]/g,'_');
+ toast(isZip?'正在下载并解压 ZIP…':'正在准备下载…');
+ try{
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),90000);
+  let response;
+  try{
+   response=await fetch(raw,{method:'GET',cache:'force-cache',credentials:'omit',signal:controller.signal});
+  }finally{clearTimeout(timer);}
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const blob=await response.blob();
+  if(!blob.size)throw new Error('文件为空');
+  if(!isZip){
+   await downloadBlob(blob,fileName);
+   toast('DLL 下载已开始');
+   return;
+  }
+  if(!window.JSZip)throw new Error('ZIP 解压组件未加载，请检查网络后重试');
+  const zip=await JSZip.loadAsync(blob);
+  const entries=Object.values(zip.files).filter(f=>!f.dir);
+  if(!entries.length)throw new Error('压缩包内没有文件');
+  const dlls=entries.filter(f=>/\.dll$/i.test(f.name));
+  const assets=entries.filter(f=>/(^|\/)asset(s)?(\/|$)/i.test(f.name));
+  const others=entries.filter(f=>!dlls.includes(f)&&!assets.includes(f));
+  let count=0;
+
+  for(let i=0;i<dlls.length;i++){
+   const entry=dlls[i];
+   const data=await entry.async('blob');
+   const base=entry.name.split('/').pop()||fileName;
+   await downloadBlob(data,base); count++;
+  }
+
+  if(assets.length){
+   const assetZip=new JSZip();
+   for(const entry of assets){assetZip.file(entry.name.replace(/^.*?(?=assets?\/)/i,''),await entry.async('uint8array'));}
+   const assetBlob=await assetZip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}});
+   await downloadBlob(assetBlob,'Asset.zip'); count++;
+  }
+
+  for(const entry of others){
+   await downloadBlob(await entry.async('blob'),entry.name.split('/').pop()||'文件'); count++;
+  }
+  if(!dlls.length&&!assets.length){
+   await downloadBlob(blob,archiveName);
+   toast('压缩包内未检测到 DLL 或 Asset，已下载原 ZIP');
+  }else{
+   toast('已解压并开始下载 '+count+' 个文件（Asset 目录已整理为 Asset.zip）');
+  }
+ }catch(err){
+  console.error('模组下载/解压失败：',err);
+  toast('自动解压失败：'+(err.message||'网络或文件错误')+'，正在打开原始 ZIP');
+  const a=document.createElement('a');a.href=raw;a.target='_blank';a.rel='noopener noreferrer';document.body.append(a);a.click();a.remove();
+ }
+}
+
+
+$$('[data-legal]').forEach(b=>b.addEventListener('click',()=>openLegal(b.dataset.legal)));
+$('#closeLegal').addEventListener('click',closeLegal);
+$('#legalConfirm').addEventListener('click',closeLegal);
+$('#legalOverlay').addEventListener('click',e=>{if(e.target===$('#legalOverlay'))closeLegal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLegal();closeDetail()}});
+
+$('#themeToggle').addEventListener('click',()=>{
+ setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+});
+
+$('#reloadData').addEventListener('click',load);
+
+$('#jsonFile').addEventListener('change',e=>{
+ importJsonFile(e.target.files&&e.target.files[0]);
+});
+
+$('#detailDownload').addEventListener('click',()=>{
+ if(currentMod)downloadMod(currentMod);
 });
 
 
+$('#search').addEventListener('input',()=>{
+ page=1;
+ render();
+});
 
-// Material 3 ripple positioning
-(function(){
- document.querySelectorAll('.btn,.block-content,#toTop').forEach(el=>{
-  el.addEventListener('pointerdown',e=>{
-   const r=el.getBoundingClientRect();
-   el.style.setProperty('--x',(e.clientX-r.left)+'px');
-   el.style.setProperty('--y',(e.clientY-r.top)+'px');
-  });
+$('#sort').addEventListener('change',()=>{
+ page=1;
+ render();
+});
+
+$('#pageSize').addEventListener('change',()=>{
+ page=1;
+ render();
+});
+
+$('#prevPage').addEventListener('click',()=>{
+ page=Math.max(1,page-1);
+ render();
+});
+
+$('#nextPage').addEventListener('click',()=>{
+ page++;
+ render();
+});
+
+$('#closeDetail').addEventListener('click',closeDetail);
+
+$('#detailOverlay').addEventListener('click',e=>{
+ if(e.target===$('#detailOverlay'))closeDetail();
+});
+
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')closeDetail();
+});
+
+$('#copyLink').addEventListener('click',async()=>{
+ const link=currentMod&&validUrl(currentMod.Link);
+
+ if(!link)return toast('没有可复制的下载链接');
+
+ try{
+  await navigator.clipboard.writeText(link);
+  toast(tr('copied'));
+ }catch{
+  const ta=document.createElement('textarea');
+  ta.value=link;
+  document.body.append(ta);
+  ta.select();
+
+  try{
+   document.execCommand('copy');
+   toast(tr('copied'));
+  }catch{
+   toast(link);
+  }
+
+  ta.remove();
+ }
+});
+
+const top=$('#toTop');
+
+window.addEventListener('scroll',()=>{
+ top.classList.toggle('show',scrollY>250);
+},{passive:true});
+
+top.addEventListener('click',()=>{
+ scrollTo({
+  top:0,
+  behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'
  });
+});
+
+try{
+ setTheme(localStorage.getItem('tldpc-theme')||'light');
+}catch{
+ setTheme('light');
+}
+
+applyLanguage();
+load();
+
 })();
 </script>
-
-<div class="settings-panel" id="settingsPanel">
-  <div class="settings-card">
-    <div class="settings-title">设置</div>
-    <div class="setting-row">
-      <span>自定义主题色</span>
-      <input id="accentPicker" type="color" value="#6750a4">
-    </div>
-    <div class="setting-row">
-      <span>显示动态文字</span>
-      <div id="textSwitch" class="m3-switch active"></div>
-    </div>
-    <div class="setting-row">
-      <span>网站标题</span>
-      <input id="titleInput" type="text" placeholder="TLDWorkshop">
-    </div>
-    <button class="btn" id="closeSettings">完成</button>
-  </div>
-</div>
-
-
-<script>
-(function(){
- const panel=document.getElementById("settingsPanel");
- const btn=document.createElement("button");
- btn.className="btn header-icon-btn";
- btn.textContent="⚙";
- document.querySelector(".header-icons").appendChild(btn);
- const picker=document.getElementById("accentPicker");
- const sw=document.getElementById("textSwitch");
- const title=document.getElementById("titleInput");
- const textBox=document.getElementById("textBox");
-
- btn.onclick=()=>panel.classList.add("show");
- document.getElementById("closeSettings").onclick=()=>panel.classList.remove("show");
- panel.onclick=e=>{if(e.target===panel)panel.classList.remove("show")};
-
- picker.value=localStorage.getItem("accent")||"#6750a4";
- document.documentElement.style.setProperty("--btn-active",picker.value);
- document.documentElement.style.setProperty("--c",picker.value);
- picker.oninput=()=>{
-   localStorage.setItem("accent",picker.value);
-   document.documentElement.style.setProperty("--btn-active",picker.value);
-   document.documentElement.style.setProperty("--c",picker.value);
- };
-
- let showText=localStorage.getItem("showText")!=="false";
- if(!showText) sw.classList.remove("active");
- sw.onclick=()=>{
-   showText=!showText;
-   sw.classList.toggle("active",showText);
-   localStorage.setItem("showText",showText);
-   if(textBox) textBox.style.display=showText?"":"none";
- };
-
- title.value=localStorage.getItem("customTitle")||"";
- title.onchange=()=>{
-   localStorage.setItem("customTitle",title.value);
-   if(title.value) document.title=title.value;
- };
-})();
-</script>
-
 </body>
 </html>
